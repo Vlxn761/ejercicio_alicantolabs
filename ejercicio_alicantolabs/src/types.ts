@@ -1,5 +1,7 @@
 export type PlanId = 'dbs' | 'pbs'
 
+export type View = PlanId | 'compare' | 'home'
+
 export interface Movement {
   period: number
   material: 'ore' | 'waste'
