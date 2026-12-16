@@ -3,6 +3,7 @@ import { loadPlan } from './data/loadPlan'
 import { flowsByPeriod } from './data/aggregate'
 import FlowChart from './components/FlowChart'
 import CapacityChart from './components/CapacityChart'
+import ValueChart from './components/ValueChart'
 import type { PlanData, PlanId } from './types'
 
 export default function App() {
@@ -49,6 +50,11 @@ export default function App() {
           <section className="mt-10">
             <h2 className="mb-2 text-lg font-semibold">Uso de capacidad de mina y planta</h2>
             <CapacityChart mine={data.mine} plant={data.plant} />
+          </section>
+
+          <section className="mt-10">
+            <h2 className="mb-2 text-lg font-semibold">Valor generado por año</h2>
+            <ValueChart value={data.value} />
           </section>
         </>
       )}
