@@ -1,5 +1,5 @@
 import Plot from './Plot'
-import type { PeriodValue } from '../types'
+import type { PeriodValue } from '../../types'
 
 export default function ValueChart({ value }: { value: PeriodValue[] }) {
   const data = value.filter((r) => r.discounted !== 0)

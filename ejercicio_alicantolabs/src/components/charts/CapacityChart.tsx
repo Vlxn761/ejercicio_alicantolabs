@@ -1,5 +1,5 @@
 import Plot from './Plot'
-import type { CapacityUsage } from '../types'
+import type { CapacityUsage } from '../../types'
 
 const pct = (c: CapacityUsage) => (c.usage / c.capacity) * 100
 

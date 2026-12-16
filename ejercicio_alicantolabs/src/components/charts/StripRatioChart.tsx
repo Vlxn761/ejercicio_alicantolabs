@@ -1,5 +1,5 @@
 import Plot from './Plot'
-import { stripRatio, type flowsByPeriod } from '../data/aggregate'
+import { stripRatio, type flowsByPeriod } from '../../data/aggregate'
 
 export default function StripRatioChart({ flows }: { flows: ReturnType<typeof flowsByPeriod> }) {
   return (

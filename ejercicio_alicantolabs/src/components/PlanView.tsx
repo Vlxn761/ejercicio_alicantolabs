@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react'
 import { loadPlan } from '../data/loadPlan'
 import { flowsByPeriod } from '../data/aggregate'
-import FlowChart from './FlowChart'
-import CapacityChart from './CapacityChart'
-import ValueChart from './ValueChart'
-import StripRatioChart from './StripRatioChart'
+import FlowChart from './charts/FlowChart'
+import CapacityChart from './charts/CapacityChart'
+import ValueChart from './charts/ValueChart'
+import StripRatioChart from './charts/StripRatioChart'
 import type { PlanData, PlanId } from '../types'
 
 export default function PlanView({ plan }: { plan: PlanId }) {
