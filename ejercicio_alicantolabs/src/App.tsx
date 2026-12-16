@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { loadPlan } from './data/loadPlan'
 import { flowsByPeriod } from './data/aggregate'
 import FlowChart from './components/FlowChart'
+import CapacityChart from './components/CapacityChart'
 import type { PlanData, PlanId } from './types'
 
 export default function App() {
@@ -26,9 +27,8 @@ export default function App() {
             <button
               key={p}
               onClick={() => setPlan(p)}
-              className={`rounded px-4 py-1 text-sm font-medium ${
-                plan === p ? 'bg-blue-600 text-white' : 'bg-gray-200 hover:bg-gray-300'
-              }`}
+              className={`rounded px-4 py-1 text-sm font-medium ${plan === p ? 'bg-blue-600 text-white' : 'bg-gray-200 hover:bg-gray-300'
+                }`}
             >
               {p.toUpperCase()}
             </button>
@@ -40,10 +40,17 @@ export default function App() {
       {!data && !error && <p className="text-gray-500">Cargando…</p>}
 
       {data && (
-        <section>
-          <h2 className="mb-2 text-lg font-semibold">Destino del material por año</h2>
-          <FlowChart flows={flowsByPeriod(data.movements)} />
-        </section>
+        <>
+          <section>
+            <h2 className="mb-2 text-lg font-semibold">Destino del material por año</h2>
+            <FlowChart flows={flowsByPeriod(data.movements)} />
+          </section>
+
+          <section className="mt-10">
+            <h2 className="mb-2 text-lg font-semibold">Uso de capacidad de mina y planta</h2>
+            <CapacityChart mine={data.mine} plant={data.plant} />
+          </section>
+        </>
       )}
     </div>
   )
