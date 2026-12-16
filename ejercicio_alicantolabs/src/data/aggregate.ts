@@ -22,3 +22,10 @@ export function flowsByPeriod(movements: Movement[]) {
     waste: sumByPeriod(movements, periods, (m) => m.material === 'waste'),
   }
 }
+
+export function stripRatio(flows: ReturnType<typeof flowsByPeriod>): (number | null)[] {
+  return flows.periods.map((_, i) => {
+    const ore = flows.orePlant[i] + flows.oreDump[i]
+    return ore > 0 ? flows.waste[i] / ore : null
+  })
+}

@@ -4,6 +4,7 @@ import { flowsByPeriod } from './data/aggregate'
 import FlowChart from './components/FlowChart'
 import CapacityChart from './components/CapacityChart'
 import ValueChart from './components/ValueChart'
+import StripRatioChart from './components/StripRatioChart'
 import type { PlanData, PlanId } from './types'
 
 export default function App() {
@@ -55,6 +56,11 @@ export default function App() {
           <section className="mt-10">
             <h2 className="mb-2 text-lg font-semibold">Valor generado por año</h2>
             <ValueChart value={data.value} />
+          </section>
+
+          <section className="mt-10">
+            <h2 className="mb-2 text-lg font-semibold">Estéril por tonelada de mineral</h2>
+            <StripRatioChart flows={flowsByPeriod(data.movements)} />
           </section>
         </>
       )}
