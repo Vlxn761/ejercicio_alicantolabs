@@ -4,8 +4,6 @@ import type { CapacityUsage } from '../types'
 const pct = (c: CapacityUsage) => (c.usage / c.capacity) * 100
 
 export default function CapacityChart({ mine, plant }: { mine: CapacityUsage[]; plant: CapacityUsage[] }) {
-  //Se asume que los períodos con Usage = 0 corresponden a años futuros, por lo que se omiten
-  //Esto excluiría incorrectamente períodos históricos en los que no hubo actividad
   const mineData = mine.filter((r) => r.usage > 0)
   const plantData = plant.filter((r) => r.usage > 0)
 

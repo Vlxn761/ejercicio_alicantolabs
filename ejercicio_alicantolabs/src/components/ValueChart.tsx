@@ -2,7 +2,6 @@ import Plot from './Plot'
 import type { PeriodValue } from '../types'
 
 export default function ValueChart({ value }: { value: PeriodValue[] }) {
-  // Se asume que los períodos con discounted = 0 corresponden a años futuros.
   const data = value.filter((r) => r.discounted !== 0)
   const x = data.map((r) => r.period)
 
