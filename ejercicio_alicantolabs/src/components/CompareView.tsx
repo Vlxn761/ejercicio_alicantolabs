@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { loadPlan } from '../data/loadPlan'
+import Section from './Section'
 import {
   composition, flowsByPeriod, fullYears, stripRatio, usagePct, activePeriods, onlyActive
 } from '../data/aggregate'
@@ -8,34 +9,25 @@ import CompositionChart from './charts/CompositionChart'
 import type { PlanData, PlanId } from '../types'
 
 const PLANS: { id: PlanId; label: string; color: string }[] = [
-  { id: 'dbs', label: 'DBS', color: '#2563eb' },
-  { id: 'pbs', label: 'PBS', color: '#dc2626' },
+  { id: 'dbs', label: 'DBS', color: '#60a5fa' },
+  { id: 'pbs', label: 'PBS', color: '#f87171' },
 ]
 
 type Plans = Record<PlanId, PlanData>
 
 function Card({ title, values }: { title: string; values: [string, string] }) {
   return (
-    <div className="rounded-lg border border-gray-200 p-4">
-      <p className="text-sm text-gray-500">{title}</p>
-      <div className="mt-2 flex gap-6">
+    <div className="border-l border-line pl-4">
+      <p className="text-sm text-muted">{title}</p>
+      <div className="mt-2 flex gap-8">
         {PLANS.map((p, i) => (
           <div key={p.id}>
-            <p className="text-xs font-medium" style={{ color: p.color }}>{p.label}</p>
-            <p className="text-xl font-semibold">{values[i]}</p>
+            <p className="text-sm font-medium" style={{ color: p.color }}>{p.label}</p>
+            <p className="text-3xl font-semibold">{values[i]}</p>
           </div>
         ))}
       </div>
     </div>
-  )
-}
-
-function Section({ title, children }: { title: string; children: React.ReactNode }) {
-  return (
-    <section>
-      <h2 className="mb-2 text-lg font-semibold">{title}</h2>
-      {children}
-    </section>
   )
 }
 
@@ -49,8 +41,8 @@ export default function CompareView() {
       .catch((e) => setError(e.message))
   }, [])
 
-  if (error) return <p className="text-red-600">Error: {error}</p>
-  if (!plans) return <p className="text-gray-500">Cargando…</p>
+  if (error) return <p className="text-red-400">Error: {error}</p>
+  if (!plans) return <p className="text-muted">Cargando…</p>
 
   const flows = { dbs: flowsByPeriod(plans.dbs.movements), pbs: flowsByPeriod(plans.pbs.movements) }
   const active = { dbs: activePeriods(flows.dbs), pbs: activePeriods(flows.pbs) }
@@ -66,9 +58,11 @@ export default function CompareView() {
 
   return (
     <div className="space-y-10">
-      <h1 className="text-2xl font-bold">Comparación DBS vs. PBS</h1>
+      <header>
+        <h1 className="text-3xl font-semibold">Comparación DBS vs. PBS</h1>
+      </header>
 
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid gap-6 sm:grid-cols-2">
         <Card
           title="Años con la planta llena"
           values={both((id) => `${fullYears(plant(id))} / ${plant(id).length}`) as [string, string]}

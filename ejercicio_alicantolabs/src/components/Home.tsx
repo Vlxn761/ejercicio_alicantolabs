@@ -1,28 +1,32 @@
 import type { View } from '../types'
 
 const OPTIONS: { view: View; title: string; desc: string }[] = [
-  { view: 'pbs', title: 'PBS', desc: 'Plan por fases y bancos: decide por grupo de bloques.' },
-  { view: 'dbs', title: 'DBS', desc: 'Plan por bloque: decide bloque por bloque.' },
-  { view: 'compare', title: 'Comparar', desc: 'Los dos planes lado a lado con valores normalizados.' },
+  { view: 'pbs', title: 'PBS', desc: 'Agrupa los bloques en fases y bancos y decide por grupo' },
+  { view: 'dbs', title: 'DBS', desc: 'Decide bloque por bloque' },
+  { view: 'compare', title: 'Comparar', desc: 'Los dos planes juntos, en valores normalizados' },
 ]
 
 export default function Home({ onSelect }: { onSelect: (v: View) => void }) {
   return (
-    <div className="mx-auto flex min-h-screen max-w-4xl flex-col justify-center p-6">
-      <h1 className="text-3xl font-bold">Planificación de mina a rajo</h1>
-      <p className="mt-2 text-gray-600">Elige el plan a explorar.</p>
-      <div className="mt-8 grid gap-4 sm:grid-cols-3">
+    <div className="mx-auto flex min-h-screen max-w-3xl flex-col justify-center px-6 py-12">
+      <h1 className="text-4xl font-semibold">Planificación de mina a rajo</h1>
+      <p className="mt-3 max-w-prose text-muted">
+        Elige un plan o compáralos.
+      </p>
+
+      <ul className="mt-10 divide-y divide-line border-y border-line">
         {OPTIONS.map((o) => (
-          <button
-            key={o.view}
-            onClick={() => onSelect(o.view)}
-            className="rounded-lg border border-gray-200 p-6 text-left shadow-sm transition hover:border-blue-600 hover:shadow-md"
-          >
-            <h2 className="text-xl font-semibold text-blue-600">{o.title}</h2>
-            <p className="mt-2 text-sm text-gray-600">{o.desc}</p>
-          </button>
+          <li key={o.view}>
+            <button
+              onClick={() => onSelect(o.view)}
+              className="flex w-full flex-col gap-1 py-5 text-left transition-colors hover:text-accent sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
+            >
+              <span className="text-2xl font-semibold">{o.title}</span>
+              <span className="text-sm text-muted">{o.desc}</span>
+            </button>
+          </li>
         ))}
-      </div>
+      </ul>
     </div>
   )
 }

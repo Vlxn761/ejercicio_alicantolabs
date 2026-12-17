@@ -11,7 +11,7 @@ export default function App() {
   if (view === 'home') return <Home onSelect={setView} />
 
   return (
-    <div className="mx-auto flex max-w-7xl flex-col gap-8 p-6 md:flex-row">
+    <div className="mx-auto flex max-w-7xl flex-col gap-10 px-6 py-8 md:flex-row">
       <Sidebar view={view} onSelect={setView} />
       <main className="min-w-0 flex-1">
         {view === 'compare' ? <CompareView /> : <PlanView key={view} plan={view} />}

@@ -8,20 +8,22 @@ const ITEMS: { view: View; label: string }[] = [
 
 export default function Sidebar({ view, onSelect }: { view: View; onSelect: (v: View) => void }) {
   return (
-    <aside className="w-full shrink-0 md:sticky md:top-6 md:w-44 md:self-start">
+    <aside className="w-full shrink-0 md:sticky md:top-8 md:w-40 md:self-start">
       <button
         onClick={() => onSelect('home')}
-        className="mb-4 text-sm text-gray-500 hover:text-gray-900"
+        className="mb-6 text-sm text-muted transition-colors hover:text-ink"
       >
         Inicio
       </button>
-      <nav className="flex gap-2 md:flex-col">
+      <nav className="flex gap-4 md:flex-col md:gap-0 md:border-l md:border-line">
         {ITEMS.map((i) => (
           <button
             key={i.view}
             onClick={() => onSelect(i.view)}
-            className={`rounded px-4 py-2 text-left text-sm font-medium ${
-              view === i.view ? 'bg-blue-600 text-white' : 'bg-gray-100 hover:bg-gray-200'
+            className={`py-2 text-left text-sm font-medium transition-colors md:-ml-px md:border-l-2 md:px-4 ${
+              view === i.view
+                ? 'text-accent md:border-accent'
+                : 'text-muted hover:text-ink md:border-transparent'
             }`}
           >
             {i.label}

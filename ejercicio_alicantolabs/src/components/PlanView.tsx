@@ -1,11 +1,17 @@
 import { useEffect, useState } from 'react'
 import { loadPlan } from '../data/loadPlan'
-import { flowsByPeriod } from '../data/aggregate'
+import { activePeriods, flowsByPeriod, onlyActive } from '../data/aggregate'
+import Section from './Section'
 import FlowChart from './charts/FlowChart'
 import CapacityChart from './charts/CapacityChart'
 import ValueChart from './charts/ValueChart'
 import StripRatioChart from './charts/StripRatioChart'
 import type { PlanData, PlanId } from '../types'
+
+const ABOUT: Record<PlanId, string> = {
+  pbs: 'Agrupa los bloques en fases y bancos y decide por grupo.',
+  dbs: 'Decide bloque por bloque.',
+}
 
 export default function PlanView({ plan }: { plan: PlanId }) {
   const [data, setData] = useState<PlanData | null>(null)
@@ -16,37 +22,37 @@ export default function PlanView({ plan }: { plan: PlanId }) {
     setError(null)
     loadPlan(plan)
       .then((d) => setData(d))
-      .catch((e) => setError(e.message))
+      .catch((e) => setError(e.message))    
   }, [plan])
 
-  if (error) return <p className="text-red-600">Error: {error}</p>
-  if (!data) return <p className="text-gray-500">Cargando…</p>
+  if (error) return <p className="text-red-400">Error: {error}</p>
+  if (!data) return <p className="text-muted">Cargando…</p>
 
   const flows = flowsByPeriod(data.movements)
+  const active = activePeriods(flows)
 
-  return (
+    return (
     <div className="space-y-10">
-      <h1 className="text-2xl font-bold">Plan {plan.toUpperCase()}</h1>
+      <header>
+        <h1 className="text-3xl font-semibold">Plan {plan.toUpperCase()}</h1>
+        <p className="mt-1 text-sm text-muted">{ABOUT[plan]}</p>
+      </header>
 
-      <section>
-        <h2 className="mb-2 text-lg font-semibold">Destino del material por año</h2>
+      <Section title="Destino del material por año">
         <FlowChart flows={flows} />
-      </section>
+      </Section>
 
-      <section>
-        <h2 className="mb-2 text-lg font-semibold">Uso de capacidad de mina y planta</h2>
-        <CapacityChart mine={data.mine} plant={data.plant} />
-      </section>
+      <Section title="Uso de capacidad de mina y planta">
+        <CapacityChart mine={onlyActive(data.mine, active)} plant={onlyActive(data.plant, active)} />
+      </Section>
 
-      <section>
-        <h2 className="mb-2 text-lg font-semibold">Valor generado por año</h2>
-        <ValueChart value={data.value} />
-      </section>
+      <Section title="Valor generado por año">
+        <ValueChart value={onlyActive(data.value, active)} />
+      </Section>
 
-      <section>
-        <h2 className="mb-2 text-lg font-semibold">Estéril por tonelada de mineral</h2>
+      <Section title="Estéril por tonelada de mineral">
         <StripRatioChart flows={flows} />
-      </section>
+      </Section>
     </div>
   )
 }
