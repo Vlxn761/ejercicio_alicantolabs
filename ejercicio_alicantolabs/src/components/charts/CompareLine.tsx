@@ -29,9 +29,6 @@ export default function CompareLine({
         yaxis: { title: { text: yTitle }, range: yRange, rangemode: yRange ? undefined : 'tozero' },
         legend: { orientation: 'h', y: -0.3 },
       }}
-      useResizeHandler
-      style={{ width: '100%' }}
-      config={{ displaylogo: false, responsive: true }}
     />
   )
 }

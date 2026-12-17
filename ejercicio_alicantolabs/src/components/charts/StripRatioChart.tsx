@@ -22,9 +22,6 @@ export default function StripRatioChart({ flows }: { flows: ReturnType<typeof fl
         xaxis: { title: { text: 'Período (año)' }, dtick: 1 },
         yaxis: { title: { text: 't estéril / t mineral' }, rangemode: 'tozero' },
       }}
-      useResizeHandler
-      style={{ width: '100%' }}
-      config={{ displaylogo: false, responsive: true }}
     />
   )
 }

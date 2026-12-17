@@ -27,9 +27,6 @@ export default function CompositionChart({ dbs, pbs }: { dbs: Parts; pbs: Parts 
         xaxis: { title: { text: '% del material total movido' }, range: [0, 100] },
         legend: { orientation: 'h', y: -0.4 },
       }}
-      useResizeHandler
-      style={{ width: '100%' }}
-      config={{ displaylogo: false, responsive: true }}
     />
   )
 }

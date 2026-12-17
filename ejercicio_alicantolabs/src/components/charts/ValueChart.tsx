@@ -47,9 +47,6 @@ export default function ValueChart({ value }: { value: PeriodValue[] }) {
         ],
         legend: { orientation: 'h', y: -0.25 },
       }}
-      useResizeHandler
-      style={{ width: '100%' }}
-      config={{ displaylogo: false, responsive: true }}
     />
   )
 }

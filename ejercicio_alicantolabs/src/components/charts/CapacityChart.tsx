@@ -40,9 +40,6 @@ export default function CapacityChart({ mine, plant }: { mine: CapacityUsage[]; 
         ],
         legend: { orientation: 'h', y: -0.25 },
       }}
-      useResizeHandler
-      style={{ width: '100%' }}
-      config={{ displaylogo: false, responsive: true }}
     />
   )
 }

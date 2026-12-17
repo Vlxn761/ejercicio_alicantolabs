@@ -30,9 +30,6 @@ export default function FlowChart({ flows }: { flows: ReturnType<typeof flowsByP
           namelength: -1,
         },
       }}
-      useResizeHandler
-      style={{ width: '100%' }}
-      config={{ displaylogo: false, responsive: true }}
     />
   )
 }
