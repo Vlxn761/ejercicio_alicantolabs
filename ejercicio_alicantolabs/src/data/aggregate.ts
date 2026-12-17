@@ -1,4 +1,4 @@
-import type { Movement, CapacityUsage, PeriodValue } from '../types'
+import type { Movement, CapacityUsage } from '../types'
 
 export function sumByPeriod(
   movements: Movement[],

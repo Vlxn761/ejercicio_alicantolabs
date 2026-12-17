@@ -1,5 +1,5 @@
 import Plot from './Plot'
-import type { flowsByPeriod } from '../data/aggregate'
+import type { flowsByPeriod } from '../../data/aggregate'
 
 const MT = 1e6
 const toMt = (values: number[]) => values.map((v) => v / MT)
