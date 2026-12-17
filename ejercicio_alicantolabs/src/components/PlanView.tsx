@@ -18,8 +18,6 @@ export default function PlanView({ plan }: { plan: PlanId }) {
   const [error, setError] = useState<string | null>(null)
 
   useEffect(() => {
-    setData(null)
-    setError(null)
     loadPlan(plan)
       .then((d) => setData(d))
       .catch((e) => setError(e.message))    
